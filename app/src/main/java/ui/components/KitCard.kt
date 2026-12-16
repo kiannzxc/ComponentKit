@@ -1,5 +1,6 @@
 package com.example.componentkit.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -48,7 +49,7 @@ fun KitCard(
                 }
                 trailing?.invoke()
             }
-            if (expanded) {
+            AnimatedVisibility(visible = expanded) {
                 Column(modifier = Modifier.padding(top = 12.dp)) {
                     details()
                 }
