@@ -28,6 +28,8 @@ import com.example.componentkit.ui.components.StatusChip
 
 @Composable
 fun ComponentShowcaseScreen(
+    darkTheme: Boolean,
+    onDarkThemeChange: (Boolean) -> Unit,
     useDynamic: Boolean,
     onDynamicChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
@@ -50,6 +52,14 @@ fun ComponentShowcaseScreen(
                 text = "Component Kit",
                 style = MaterialTheme.typography.headlineMedium
             )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Dark theme", Modifier.weight(1f))
+                Switch(
+                    checked = darkTheme,
+                    onCheckedChange = onDarkThemeChange
+                )
+            }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Dynamic color", Modifier.weight(1f))
